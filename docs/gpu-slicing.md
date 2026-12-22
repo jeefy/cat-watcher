@@ -347,14 +347,17 @@ helm install dcgm-exporter nvidia/dcgm-exporter \
 ### Prometheus Queries
 
 ```promql
-# GPU utilization per pod
-DCGM_FI_DEV_GPU_UTIL{pod=~"cat-watcher.*"}
+# dcgm-exporter 4.9.0+ names. Prometheus renames the GPU-using pod's label to
+# exported_pod (pod is the exporter itself) unless the ServiceMonitor sets honorLabels.
 
-# GPU memory used
-DCGM_FI_DEV_FB_USED{pod=~"cat-watcher.*"}
+# GPU utilization per pod (0-1; * 100 for percent)
+DCGM_FI_DEV_GPU_UTIL_RATIO{exported_pod=~"cat-watcher.*"}
 
-# GPU memory free
-DCGM_FI_DEV_FB_FREE{pod=~"cat-watcher.*"}
+# GPU memory used (bytes)
+DCGM_FI_DEV_FB_USED_BYTES{exported_pod=~"cat-watcher.*"}
+
+# GPU memory free (bytes)
+DCGM_FI_DEV_FB_FREE_BYTES{exported_pod=~"cat-watcher.*"}
 ```
 
 ### Grafana Dashboard
